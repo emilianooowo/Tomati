@@ -1,6 +1,7 @@
 import SwiftUI
 import AVFoundation
 import ServiceManagement
+import UserNotifications
 
 struct FocusSession: Identifiable, Codable, Equatable {
     var id: UUID = UUID()
@@ -107,6 +108,9 @@ class TomatiModel {
                 presets = sanitizedValues
             }
             UserDefaults.standard.set(sanitizedValues, forKey: "presets")
+            if oldValue.count != sanitizedValues.count {
+                TomatiShortcuts.updatePresetAvailability(count: sanitizedValues.count)
+            }
         }
     }
 
@@ -326,6 +330,24 @@ class TomatiModel {
     }
     
     // MARK: - Controles
+    func startPreset(at index: Int) {
+        guard state == .idle, presets.indices.contains(index) else { return }
+        let minutes = presets[index]
+        guard minutes.isFinite, minutes > 0 else { return }
+        start(minutes: minutes)
+
+        Task { [timerTask] in
+            let center = UNUserNotificationCenter.current()
+            guard (try? await center.requestAuthorization(options: [.alert])) == true,
+                  timerTask?.isCancelled == false, state == .running else { return }
+
+            let content = UNMutableNotificationContent()
+            content.body = "Timer started · \(minutes.formatted()) min"
+            let request = UNNotificationRequest(identifier: "presetStarted", content: content, trigger: nil)
+            try? await center.add(request)
+        }
+    }
+
     func start(minutes: Double) {
         guard minutes.isFinite, minutes > 0 else { return }
         activeSession = nil

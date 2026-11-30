@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import UserNotifications
 
 extension Notification.Name {
     static let showTomatiSettings = Notification.Name("ShowTomatiSettings")
@@ -19,7 +20,7 @@ struct TomatiApp: App {
 }
 
 @MainActor
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     let updaterController = UpdaterController()
     var statusItem: NSStatusItem!
     var popover: NSPopover!
@@ -28,6 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var isPulseRed = false
     
     func applicationDidFinishLaunching(_ notification: Notification) {
+        UNUserNotificationCenter.current().delegate = self
         TomatiModel.shared.updateDockIconVisibility()
 
         let contentView = ContentView().environment(TomatiModel.shared)
@@ -48,6 +50,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         NotificationCenter.default.addObserver(self, selector: #selector(updateMenuIcon), name: NSNotification.Name("UpdateMenuIcon"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(showSettingsFromNotification), name: .showTomatiSettings, object: nil)
+        TomatiShortcuts.register(model: .shared) { [weak self] in
+            guard let self, !popover.isShown else { return }
+            togglePopover(nil)
+        }
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner]
     }
     
     // 2. Discriminador de Clicks

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		949B3CB4B3DC4F0A9980C208 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 9058BEB60CA54282966C36FA /* KeyboardShortcuts */; };
 		2ABC487D15424A2A95F81A4D /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 476BC00DCD5846498D0A43A9 /* Sparkle */; };
 /* End PBXBuildFile section */
 
@@ -26,6 +27,7 @@
 		9DA3A47C30624B4F002E52A5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				949B3CB4B3DC4F0A9980C208 /* KeyboardShortcuts in Frameworks */,
 				2ABC487D15424A2A95F81A4D /* Sparkle in Frameworks */,
 			);
 		};
@@ -66,6 +68,7 @@
 			);
 			name = Tomati;
 			packageProductDependencies = (
+				9058BEB60CA54282966C36FA /* KeyboardShortcuts */,
 				476BC00DCD5846498D0A43A9 /* Sparkle */,
 			);
 			productName = Tomati;
@@ -97,6 +100,7 @@
 			mainGroup = 9DA3A47630624B4F002E52A5;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				898C7E5FF2884D6AA559132A /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 				3FA8B8815E464E6BA4870027 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -252,7 +256,7 @@
 				CODE_SIGN_ENTITLEMENTS = Tomati/Tomati.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -262,7 +266,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.3.0;
+				MARKETING_VERSION = 2.3.5;
 				PRODUCT_BUNDLE_IDENTIFIER = emilianoleal.Tomati;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -283,7 +287,7 @@
 				CODE_SIGN_ENTITLEMENTS = Tomati/Tomati.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -293,7 +297,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.3.0;
+				MARKETING_VERSION = 2.3.5;
 				PRODUCT_BUNDLE_IDENTIFIER = emilianoleal.Tomati;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -328,6 +332,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		898C7E5FF2884D6AA559132A /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
 		3FA8B8815E464E6BA4870027 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
@@ -339,6 +351,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		9058BEB60CA54282966C36FA /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 898C7E5FF2884D6AA559132A /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
 		476BC00DCD5846498D0A43A9 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3FA8B8815E464E6BA4870027 /* XCRemoteSwiftPackageReference "Sparkle" */;

@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import KeyboardShortcuts
 
 private struct SettingsContentHeightKey: PreferenceKey {
     static var defaultValue: CGFloat = 0
@@ -37,10 +38,13 @@ struct SettingsView: View {
                 SettingsTabButton(title: "Sessions", systemImage: "rectangle.stack", isSelected: model.settingsSelection == "Sessions") {
                     model.settingsSelection = "Sessions"
                 }
+                SettingsTabButton(title: "Shortcuts", systemImage: "keyboard", isSelected: model.settingsSelection == "Shortcuts") {
+                    model.settingsSelection = "Shortcuts"
+                }
                 SettingsTabButton(title: "About", systemImage: "info.circle", isSelected: model.settingsSelection == "About") {
                     model.settingsSelection = "About"
                 }
-                SettingsTabButton(title: "What’s New", systemImage: "sparkles", isSelected: model.settingsSelection == "WhatsNew") {
+                SettingsTabButton(title: "What’s New", systemImage: "newspaper", isSelected: model.settingsSelection == "WhatsNew") {
                     model.settingsSelection = "WhatsNew"
                 }
             }
@@ -53,6 +57,8 @@ struct SettingsView: View {
             Group {
                 if model.settingsSelection == "Sessions" {
                     SessionsSettingsView()
+                } else if model.settingsSelection == "Shortcuts" {
+                    ShortcutsSettingsView()
                 } else if model.settingsSelection == "About" {
                     AboutTomatiView()
                 } else if model.settingsSelection == "WhatsNew" {
@@ -87,6 +93,7 @@ private struct SettingsTabButton: View {
             VStack(spacing: 4) {
                 Image(systemName: systemImage)
                     .font(.system(size: 19, weight: .regular))
+                    .frame(height: 22)
 
                 Text(title)
                     .font(.system(size: 12, weight: .medium))
@@ -288,6 +295,45 @@ private struct GeneralSettingsView: View {
     }
 }
 
+private struct ShortcutsSettingsView: View {
+    @Environment(TomatiModel.self) private var model
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Keyboard shortcuts")
+                    .font(.title2.bold())
+                Text("Use from any app while Tomati is running.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 8)
+
+                shortcutRow("Open popover", name: TomatiShortcuts.openPopover)
+                Divider()
+                ForEach(TomatiShortcuts.presets.indices, id: \.self) { index in
+                    let duration = model.presets.indices.contains(index)
+                        ? "\(model.presets[index].formatted()) min"
+                        : "Empty slot"
+                    shortcutRow("Start preset \(index + 1)", name: TomatiShortcuts.presets[index], detail: duration)
+                }
+            }
+            .keyboardShortcutsConflictPolicy(.init(systemShortcut: .block))
+            .padding(.horizontal, 22)
+            .padding(.top, 14)
+            .padding(.bottom, 10)
+            .reportSettingsContentHeight()
+        }
+    }
+
+    private func shortcutRow(_ title: String, name: KeyboardShortcuts.Name, detail: String = "") -> some View {
+        SettingsOptionRow(title: title, description: detail) {
+            KeyboardShortcuts.Recorder(for: name)
+                .shortcutValidation { TomatiShortcuts.validate($0, for: name) }
+                .accessibilityLabel(Text(title))
+        }
+    }
+}
+
 private struct AboutTomatiView: View {
     @Environment(UpdaterController.self) private var updaterController
 
@@ -347,6 +393,16 @@ private struct WhatsNewView: View {
         VStack(alignment: .leading, spacing: 20) {
             Text("What’s New")
                 .font(.title2.bold())
+
+            release(
+                version: "2.3.5",
+                summary: "Open Tomati or start a timer from the keyboard while working in another app.",
+                changes: [
+                    "Choose a shortcut for the popover and one for each of your four quick presets in Settings → Shortcuts.",
+                    "Starting a preset shows a quiet notification with its duration. An active or paused timer keeps its place if you press another preset shortcut.",
+                    "Settings tabs now share the same alignment, and a newspaper icon marks What’s New."
+                ]
+            )
 
             release(
                 version: "2.3.0",

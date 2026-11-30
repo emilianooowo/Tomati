@@ -126,18 +126,12 @@ struct ContentView: View {
         focusedField = nil
     }
 
-    private func startTimer(minutes: Double? = nil) {
-        if let minutes {
-            setDurationFields(minutes: minutes)
-        } else {
-            normalizeDurationFields()
-        }
-
-        let duration = minutes ?? customMinutes
-        guard duration.isFinite, duration > 0, isIdle else { return }
+    private func startTimer() {
+        normalizeDurationFields()
+        guard canStart else { return }
 
         withAnimation(.easeInOut(duration: 0.22)) {
-            model.start(minutes: duration)
+            model.start(minutes: customMinutes)
         }
     }
 
@@ -269,9 +263,12 @@ struct ContentView: View {
 
     private var bottomBar: some View {
         HStack(spacing: 2) {
-            ForEach(Array(model.presets.enumerated()), id: \.offset) { _, preset in
+            ForEach(Array(model.presets.enumerated()), id: \.offset) { index, preset in
                 Button {
-                    startTimer(minutes: preset)
+                    setDurationFields(minutes: preset)
+                    withAnimation(.easeInOut(duration: 0.22)) {
+                        model.startPreset(at: index)
+                    }
                 } label: {
                     Text("\(Int(preset))")
                         .font(.system(size: 11, weight: .medium, design: .rounded))
