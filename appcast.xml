@@ -3,6 +3,21 @@
     <channel>
         <title>Tomati</title>
         <item>
+            <title>2.3.5</title>
+            <pubDate>Mon, 30 Nov 2026 15:24:39 -0600</pubDate>
+            <link>https://github.com/emilianooowo/Tomati</link>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>2.3.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Novedades de Tomati 2.3.5
+
+- Abre el popover o inicia cualquiera de tus cuatro presets desde otra app. Elige las combinaciones en Settings → Shortcuts.
+- Al iniciar un preset, una notificación silenciosa muestra su duración. Si ya hay un temporizador activo o en pausa, el atajo conserva ese temporizador.
+- Las pestañas de Settings quedan alineadas y What’s New se identifica con un icono de periódico.
+]]></description>
+            <enclosure url="https://github.com/emilianooowo/Tomati/releases/download/Tomati-2.3.5/Tomati-2.3.5.zip" length="1755396" type="application/octet-stream" sparkle:edSignature="tCYkaqeKr1f4CQjrNbGs1X/+/gvyDA/2YN9dMTQLUQ9JI9eMl9E4dbXTEAI8flyyv7lF2C60oJ+whIBVEoMHDg=="/>
+        </item>
+        <item>
             <title>2.3.0</title>
             <pubDate>Mon, 09 Nov 2026 19:07:18 -0600</pubDate>
             <link>https://github.com/emilianooowo/Tomati</link>
